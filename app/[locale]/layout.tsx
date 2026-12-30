@@ -21,7 +21,9 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body>{children}</body>
+      <body>
+        <div className="column">{children}</div>
+      </body>
     </html>
   );
 }

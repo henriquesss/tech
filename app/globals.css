@@ -1,1 +1,129 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens, PRD §5.2. Each color holds its light and dark value.
+ * The system decides which one applies, unless <html> has
+ * data-theme="light" or data-theme="dark".
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #0a0a0a);
+  --surface: light-dark(#f5f5f5, #171717);
+  --border: light-dark(#e5e5e5, #262626);
+  --text: light-dark(#0a0a0a, #fafafa);
+  --muted: light-dark(#525252, #a3a3a3);
+  --inverse-bg: light-dark(#0a0a0a, #fafafa);
+  --inverse-text: light-dark(#ffffff, #0a0a0a);
+  --inverse-muted: light-dark(#a3a3a3, #525252);
+  --inverse-border: light-dark(#525252, #d4d4d4);
+
+  /* Form errors only: the one exception to monochrome. */
+  --error: light-dark(#b91c1c, #f87171);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Removes Tailwind's palette, so only the tokens can be used. */
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-inverse-bg: var(--inverse-bg);
+  --color-inverse-text: var(--inverse-text);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-border: var(--inverse-border);
+  --color-error: var(--error);
+
+  /* Spacing and radii, PRD §5.4: gap-section, gap-cards, p-card, rounded-card… */
+  --spacing-section: 80px;
+  --spacing-cards: 16px;
+  --spacing-card: 24px;
+  --spacing-card-inverse: 32px;
+  --radius-card: 24px;
+  --radius-card-inverse: 32px;
+  --radius-avatar: 16px;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+}
+
+/* Type styles, PRD §5.3. Sizes are in rem so they follow the reader's font size. */
+@utility type-hero-title {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+
+  @media (width >= 640px) {
+    font-size: 3rem;
+    line-height: 3.25rem;
+  }
+}
+
+@utility type-hero-lead {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+}
+
+@utility type-section-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+@utility type-card-title {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+@utility type-body {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+
+@utility type-body-small {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+@utility type-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+/*
+ * The page column, PRD §5.4: 576 px including the dashed guides, 512 px of
+ * content. The 1 px guides sit inside the 32 px side padding.
+ */
+@utility column {
+  width: 100%;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-inline: 20px;
+
+  @media (width >= 640px) {
+    max-width: 576px;
+    padding-inline: 31px;
+    border-inline: 1px dashed var(--border);
+  }
+}
