@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/button";
+import { HireWithAgent } from "@/components/hire-with-agent";
 import { Row } from "@/components/row";
 import { SectionHeader } from "@/components/section-header";
 import { calendlyUrl, email, githubUrl, linkedinUrl } from "@/lib/links";
@@ -18,7 +19,10 @@ export async function Contact() {
           {workWithMe("book")}
         </Button>
       </div>
-      {/* The contact form (HEN-43), then "Hire me with your agent" (HEN-44), go here. */}
+      {/* The contact form (HEN-43) goes here. */}
+      <div className="mt-6">
+        <HireWithAgent />
+      </div>
       <ul className="mt-4">
         <Row title="LinkedIn" href={linkedinUrl} target="_blank" rel="noopener" />
         <Row title="GitHub" href={githubUrl} target="_blank" rel="noopener" />

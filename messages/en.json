@@ -35,6 +35,14 @@
   "contact": {
     "title": "Contact"
   },
+  "hireWithAgent": {
+    "title": "Hire me with your agent",
+    "text": "Paste this brief into ChatGPT, Claude or another AI agent. It asks you about the role, shows you the message and, once you approve it, sends it to me.",
+    "brief": "Brief for your agent",
+    "copy": "Copy",
+    "copied": "Copied. Now paste it into your agent.",
+    "failed": "Your browser blocked the copy. The text above is selected, so you can copy it by hand."
+  },
   "post": {
     "updated": "Updated",
     "footnotes": "Footnotes",

@@ -35,6 +35,14 @@
   "contact": {
     "title": "Contato"
   },
+  "hireWithAgent": {
+    "title": "Contrate-me com o seu agente",
+    "text": "Cole este texto, em inglês, no ChatGPT, no Claude ou em outro agente de IA. Ele pergunta sobre a vaga, mostra a mensagem e, com a sua aprovação, a envia para mim.",
+    "brief": "Texto para o seu agente",
+    "copy": "Copiar",
+    "copied": "Copiado. Agora cole no seu agente.",
+    "failed": "Seu navegador bloqueou a cópia. O texto acima está selecionado para você copiar manualmente."
+  },
   "post": {
     "updated": "Atualizado em",
     "footnotes": "Notas de rodapé",
