@@ -1,0 +1,6 @@
+# Agent loop
+.claude/loop/logs/
+.claude/settings.local.json
+
+# Secrets
+.env*
