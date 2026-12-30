@@ -32,6 +32,9 @@
   "resources": {
     "title": "Recursos"
   },
+  "contact": {
+    "title": "Contato"
+  },
   "post": {
     "updated": "Atualizado em",
     "footnotes": "Notas de rodapé",

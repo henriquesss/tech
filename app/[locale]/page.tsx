@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
+import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Writing />
         <WorkWithMe />
         <Resources />
+        <Contact />
       </Main>
       <Footer />
     </>
