@@ -19,6 +19,7 @@ vi.mock("@/lib/content", () => ({
   get works() {
     return current.works;
   },
+  resources: [],
 }));
 
 const text = (value: string) => ({ en: value, "pt-br": `${value} (pt)` });

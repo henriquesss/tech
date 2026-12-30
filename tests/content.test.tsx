@@ -141,6 +141,12 @@ describe("resources", () => {
     );
   });
 
+  it("rejects an icon that has no drawing, and lists the valid ones", () => {
+    expect(() => parseResources([{ ...resource, icon: "rocket" }])).toThrow(
+      /item 1 \("A book"\), field "icon": .*book.*compass.*type.*flask/,
+    );
+  });
+
   it("names an item by its title", () => {
     expect(() => parseResources([{ ...resource, url: "nope" }])).toThrow(
       'content/resources.json: item 1 ("A book"), field "url": ',

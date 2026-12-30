@@ -25,6 +25,9 @@
     "contract": { "label": "Contract", "value": "TODO" },
     "book": "Book a 15-min call"
   },
+  "resources": {
+    "title": "Resources"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",

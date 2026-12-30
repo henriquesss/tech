@@ -35,9 +35,12 @@ const workSchema = z.discriminatedUnion("variant", [
   z.strictObject({ ...workFields, variant: z.literal("compact") }),
 ]);
 
+/** Every name has a drawing in components/resource-icon.tsx. */
+export const resourceIcons = ["book", "compass", "type", "flask"] as const;
+
 const resourceSchema = z.strictObject({
   title: localized,
-  icon: slug,
+  icon: z.enum(resourceIcons),
   label: localized,
   url: link.optional(),
   published: z.boolean(),

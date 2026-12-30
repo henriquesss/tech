@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Main } from "@/components/main";
+import { Resources } from "@/components/resources";
 import { SelectedWork } from "@/components/selected-work";
 import { WorkWithMe } from "@/components/work-with-me";
 import { pageAlternates } from "@/lib/alternates";
@@ -20,6 +21,7 @@ export default function HomePage() {
         <Hero />
         <SelectedWork />
         <WorkWithMe />
+        <Resources />
       </Main>
       <Footer />
     </>
