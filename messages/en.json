@@ -28,6 +28,10 @@
   "resources": {
     "title": "Resources"
   },
+  "post": {
+    "footnotes": "Footnotes",
+    "backToReference": "Back to reference {number}"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",

@@ -5,11 +5,15 @@ import resourcesFile from "../content/resources.json" with { type: "json" };
 import worksFile from "../content/works.json" with { type: "json" };
 import { locales } from "./locales.ts";
 
-const text = z.string().trim().min(1, "must not be empty");
+export const text = z.string().trim().min(1, "must not be empty");
 const localized = z.record(z.enum(locales), text);
 const slug = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be lowercase words joined by hyphens");
+/** The address of a file in public/. */
+export const publicPath = z
+  .string()
+  .regex(/^\/[^/]/, 'must be a path in public/, starting with "/"');
 const link = z.httpUrl("must be a full http(s) link");
 
 const workFields = {
@@ -28,7 +32,7 @@ const workSchema = z.discriminatedUnion("variant", [
     ...workFields,
     variant: z.literal("image"),
     image: z.strictObject({
-      src: z.string().regex(/^\/[^/]/, 'must be a path in public/, starting with "/"'),
+      src: publicPath,
       alt: localized,
     }),
   }),
@@ -49,17 +53,26 @@ const resourceSchema = z.strictObject({
 export type Work = z.infer<typeof workSchema>;
 export type Resource = z.infer<typeof resourceSchema>;
 
-type Problem = { path: PropertyKey[]; message: string };
+export type Problem = { path: PropertyKey[]; message: string };
 
 // The marker alone, not words that contain it, such as "TODOS" or "MÉTODO".
 const todo = /(?<![\p{L}\p{M}])TODO(?!\p{Lu})/u;
 
-function findTodos(value: unknown, path: PropertyKey[] = []): Problem[] {
+export function findTodos(value: unknown, path: PropertyKey[] = []): Problem[] {
   if (typeof value === "string") {
     return todo.test(value) ? [{ path, message: "a published item can't contain TODO" }] : [];
   }
   if (typeof value !== "object" || value === null) return [];
   return Object.entries(value).flatMap(([key, child]) => findTodos(child, [...path, key]));
+}
+
+/** Lists what a schema rejected, naming each unknown field instead of its parent. */
+export function findInvalid(error: z.ZodError | undefined): Problem[] {
+  return (error?.issues ?? []).flatMap((issue) =>
+    issue.code === "unrecognized_keys"
+      ? issue.keys.map((key) => ({ path: [...issue.path, key], message: "is not allowed here" }))
+      : [issue],
+  );
 }
 
 function findDuplicateIds(items: unknown[]): Problem[] {
@@ -88,11 +101,7 @@ function parseItems<T extends { published: boolean }>(
 
   const result = z.array(schema).safeParse(data);
   const problems: Problem[] = [
-    ...(result.error?.issues ?? []).flatMap((issue) =>
-      issue.code === "unrecognized_keys"
-        ? issue.keys.map((key) => ({ path: [...issue.path, key], message: "is not allowed here" }))
-        : [issue],
-    ),
+    ...findInvalid(result.error),
     ...findDuplicateIds(data),
     ...data.flatMap((item, index) => (item?.published === true ? findTodos(item, [index]) : [])),
   ];

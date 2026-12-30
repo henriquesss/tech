@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "@/lib/content"; // Checks the content files, so invalid data fails the build.
 import { mono, sans } from "@/lib/fonts";
 import { locales } from "@/lib/locales";
+import "@/lib/posts"; // Checks the front matter of every post, for the same reason.
 import "../globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
