@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Main } from "@/components/main";
+import { SelectedWork } from "@/components/selected-work";
 import { pageAlternates } from "@/lib/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,6 +17,7 @@ export default function HomePage() {
       <Header pathname="/" />
       <Main>
         <Hero />
+        <SelectedWork />
       </Main>
       <Footer />
     </>

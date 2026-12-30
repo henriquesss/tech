@@ -13,6 +13,9 @@
     "background": "What started over 10 years ago as a solo engineering practice—writing 100,000+ lines of production code—grew into a multidisciplinary studio shipping AI audits, automation sprints, and tailor-made software.",
     "availability": "Based in Brazil (UTC−3) · Open to full-time international roles"
   },
+  "selectedWork": {
+    "title": "Selected work"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",
