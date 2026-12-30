@@ -19,10 +19,11 @@ export function Row({ icon, title, label, href, hrefLang, target, rel }: RowProp
           {icon}
         </span>
       )}
-      <span className="type-body min-w-0 flex-1 text-text transition-[transform] duration-200 ease-out motion-safe:group-hover/link:transform-[translateX(4px)] motion-safe:group-focus-visible/link:transform-[translateX(4px)]">
+      {/* It keeps part of the row, so a long label wraps instead of widening the page. */}
+      <span className="type-body min-w-2/5 flex-1 text-text wrap-break-word transition-[transform] duration-200 ease-out motion-safe:group-hover/link:transform-[translateX(4px)] motion-safe:group-focus-visible/link:transform-[translateX(4px)]">
         {title}
       </span>
-      <span className="type-mono-label flex shrink-0 items-center gap-2 text-muted">
+      <span className="type-mono-label flex items-center gap-2 text-right text-muted wrap-anywhere">
         {label}
         {href && <Arrow />}
       </span>

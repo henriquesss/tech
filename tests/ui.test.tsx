@@ -108,6 +108,18 @@ describe("cards and pills (PRD §5.4)", () => {
   });
 });
 
+describe("row (PRD §9)", () => {
+  it("wraps a long title or label, so it never widens the page", async () => {
+    const link = render(row("/blog/post")).querySelector("a")!;
+    const [, title, label] = link.children;
+    // The title keeps some room, however long the label is.
+    expect(await base(title, "min-width")).toBe("calc(2 / 5 * 100%)");
+    expect(await base(title, "overflow-wrap")).toBe("break-word");
+    expect(await base(label, "flex-shrink")).toBeUndefined();
+    expect(await base(label, "overflow-wrap")).toBe("anywhere");
+  });
+});
+
 describe("buttons and text links", () => {
   it("is a link with an href and a button without one", () => {
     const link = render(
