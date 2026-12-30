@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { SkipLink } from "@/components/skip-link";
 import { ThemeProvider } from "@/components/theme-provider";
+import "@/lib/content"; // Checks the content files, so invalid data fails the build.
 import { mono, sans } from "@/lib/fonts";
 import { locales } from "@/lib/locales";
 import "../globals.css";
