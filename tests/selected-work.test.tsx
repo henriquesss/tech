@@ -66,7 +66,7 @@ describe("Selected work (PRD §6.3)", () => {
 
   it("is hidden when nothing is published", async () => {
     const document = await home([]);
-    expect(document.querySelectorAll("main > section")).toHaveLength(1);
+    expect(document.querySelector("#selected-work, [aria-labelledby=selected-work]")).toBeNull();
     expect(document.body.textContent).not.toContain("Selected work");
   });
 

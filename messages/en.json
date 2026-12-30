@@ -16,6 +16,15 @@
   "selectedWork": {
     "title": "Selected work"
   },
+  "workWithMe": {
+    "title": "Work with me",
+    "cardTitle": "Looking for an engineer on your team?",
+    "text": "I'm based in Brazil and open to full-time roles with international teams.",
+    "role": { "label": "Role", "value": "TODO" },
+    "location": { "label": "Location", "value": "Brazil, UTC−3" },
+    "contract": { "label": "Contract", "value": "TODO" },
+    "book": "Book a 15-min call"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",

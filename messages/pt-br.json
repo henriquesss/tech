@@ -16,6 +16,15 @@
   "selectedWork": {
     "title": "Trabalhos selecionados"
   },
+  "workWithMe": {
+    "title": "Trabalhe comigo",
+    "cardTitle": "Procurando um engenheiro para o seu time?",
+    "text": "Moro no Brasil e estou aberto a vagas em tempo integral em equipes internacionais.",
+    "role": { "label": "Cargo", "value": "TODO" },
+    "location": { "label": "Localização", "value": "Brasil, UTC−3" },
+    "contract": { "label": "Contrato", "value": "TODO" },
+    "book": "Agendar conversa de 15 min"
+  },
   "notFound": {
     "title": "Página não encontrada",
     "text": "Esta página não existe ou mudou de endereço.",
