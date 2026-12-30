@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "id": "henrilab",
+    "variant": "featured",
+    "title": {
+      "en": "henrilab. — AI Consultancy & Studio",
+      "pt-br": "henrilab. — Consultoria e Estúdio de IA"
+    },
+    "description": {
+      "en": "Built the consultancy from solo practice into a global engineering team delivering AI audits, time-boxed automation sprints, and full-cycle product engineering.",
+      "pt-br": "TODO"
+    },
+    "label": { "en": "2024–26", "pt-br": "2024–26" },
+    "tags": ["AI Audits", "Product Engineering"],
+    "published": false
+  },
+  {
+    "id": "cohunter",
+    "variant": "image",
+    "title": { "en": "CoHunter", "pt-br": "CoHunter" },
+    "description": {
+      "en": "End-to-end discovery, interface design, and software architecture shipped as one integrated team with zero handoff gaps.",
+      "pt-br": "TODO"
+    },
+    "label": { "en": "Product", "pt-br": "Produto" },
+    "image": {
+      "src": "/images/works/cohunter.jpg",
+      "alt": { "en": "TODO", "pt-br": "TODO" }
+    },
+    "published": false
+  },
+  {
+    "id": "essena",
+    "variant": "compact",
+    "title": { "en": "Essena", "pt-br": "Essena" },
+    "description": {
+      "en": "Instrumented workflow automation deployed in weeks with measurable hours saved.",
+      "pt-br": "TODO"
+    },
+    "label": { "en": "Sprint", "pt-br": "TODO" },
+    "published": false
+  },
+  {
+    "id": "equipe-mb",
+    "variant": "compact",
+    "title": { "en": "Equipe MB", "pt-br": "Equipe MB" },
+    "description": {
+      "en": "Tailor-made digital operations platform aligned to business metrics and cost targets.",
+      "pt-br": "TODO"
+    },
+    "label": { "en": "Systems", "pt-br": "TODO" },
+    "published": false
+  }
+]

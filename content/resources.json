@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "title": { "en": "A Philosophy of Software Design", "pt-br": "TODO" },
+    "icon": "book",
+    "label": { "en": "ENG / 01", "pt-br": "TODO" },
+    "published": false
+  },
+  {
+    "title": { "en": "Designing Data-Intensive Applications", "pt-br": "TODO" },
+    "icon": "compass",
+    "label": { "en": "SYS / 02", "pt-br": "TODO" },
+    "published": false
+  },
+  {
+    "title": { "en": "The Elements of Typographic Style", "pt-br": "TODO" },
+    "icon": "type",
+    "label": { "en": "TYPE / 03", "pt-br": "TODO" },
+    "published": false
+  },
+  {
+    "title": { "en": "The Lean Startup", "pt-br": "TODO" },
+    "icon": "flask",
+    "label": { "en": "PROD / 04", "pt-br": "TODO" },
+    "published": false
+  }
+]

@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseResources, parseWorks } from "@/lib/content";
+import { parseResources, parseWorks, resources, works } from "@/lib/content";
+import { locales } from "@/lib/locales";
 
 const root = join(import.meta.dirname, "..");
 const both = (text: string) => ({ en: text, "pt-br": text });
@@ -150,6 +151,38 @@ describe("resources", () => {
     expect(() => parseResources([{ ...resource, label: { en: "x", "pt-br": "TODO" } }])).toThrow(
       'field "label.pt-br": a published item can\'t contain TODO',
     );
+  });
+});
+
+// These hold for any content, so publishing an item never means editing a test.
+describe("the content files", () => {
+  const read = (file: string) => readFileSync(join(root, "content", file), "utf8");
+  const posts = locales.flatMap((locale) =>
+    readdirSync(join(root, "content/blog", locale))
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => `blog/${locale}/${file}`),
+  );
+
+  it("load only the published works and resources", () => {
+    const published = (file: string) =>
+      JSON.parse(read(file)).filter((item: { published: boolean }) => item.published);
+    expect(works).toEqual(published("works.json"));
+    expect(resources).toEqual(published("resources.json"));
+  });
+
+  it("give every post a title, description, date and draft state", () => {
+    for (const file of posts) {
+      const frontMatter = read(file).match(/^---\n([^]*?)\n---\n/)?.[1];
+      expect(frontMatter, file).toMatch(/^title: \S/m);
+      expect(frontMatter, file).toMatch(/^description: \S/m);
+      expect(frontMatter, file).toMatch(/^date: \d{4}-\d{2}-\d{2}$/m);
+      expect(frontMatter, file).toMatch(/^draft: (true|false)$/m);
+    }
+  });
+
+  it("keep posts with TODO text as drafts", () => {
+    const unfinished = posts.filter((file) => /^(title|description): "?TODO|^TODO$/m.test(read(file)));
+    for (const file of unfinished) expect(read(file), file).toMatch(/^draft: true$/m);
   });
 });
 
