@@ -1,7 +1,17 @@
-export default function HomePage() {
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { pageAlternates } from "@/lib/alternates";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { alternates: pageAlternates(await getLocale(), "/") };
+}
+
+export default async function HomePage() {
+  const t = await getTranslations("site");
+
   return (
     <main className="flex flex-col gap-section py-section">
-      <h1 className="type-hero-title">Lucas Henriques</h1>
+      <h1 className="type-hero-title">{t("name")}</h1>
     </main>
   );
 }

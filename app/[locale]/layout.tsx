@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { mono, sans } from "@/lib/fonts";
 import { locales } from "@/lib/locales";
 import "../globals.css";
 
-export const metadata: Metadata = {
-  title: "Lucas Henriques",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("site");
+  return { title: t("name") };
+}
 
 // Only the known locales exist. Anything else is a 404.
 export const dynamicParams = false;
