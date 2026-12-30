@@ -91,6 +91,19 @@ describe("type styles (PRD §5.3)", () => {
     expect(style).toContain(`font-weight: ${weight};`);
   });
 
+  it.each([
+    ["type-section-title", "-0.02em"],
+    ["type-card-title", "-0.015em"],
+  ])("%s is as tight as in LAYOUT.png", async (name, tracking) => {
+    expect(await rule(name)).toContain(`letter-spacing: ${tracking};`);
+  });
+
+  it("draws text as light on macOS as in LAYOUT.png", () => {
+    const body = css.match(/\n  body \{([^}]*)\}/)![1];
+    expect(body).toContain("-webkit-font-smoothing: antialiased;");
+    expect(body).toContain("-moz-osx-font-smoothing: grayscale;");
+  });
+
   it("uses the mono font for labels", async () => {
     expect(await rule("type-mono-label")).toContain("font-family: var(--font-mono);");
   });
@@ -120,7 +133,8 @@ describe("layout (PRD §5.4)", () => {
   });
 
   it.each([
-    ["gap-section", "gap: 80px;"],
+    ["gap-section", "gap: 64px;"], // Measured from LAYOUT.png.
+    ["py-section", "padding-block: 64px;"],
     ["gap-cards", "gap: 16px;"],
     ["p-card", "padding: 24px;"],
     ["p-card-inverse", "padding: 32px;"],

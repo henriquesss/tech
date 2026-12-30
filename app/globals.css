@@ -55,7 +55,8 @@
   --font-mono: var(--font-geist-mono);
 
   /* Spacing and radii, PRD §5.4: gap-section, gap-cards, p-card, rounded-card… */
-  --spacing-section: 80px;
+  /* Measured from LAYOUT.png. The 80 px in the PRD is an estimate. */
+  --spacing-section: 64px;
   --spacing-cards: 16px;
   --spacing-card: 24px;
   --spacing-card-inverse: 32px;
@@ -68,6 +69,9 @@
   body {
     background-color: var(--bg);
     color: var(--text);
+    /* macOS draws text heavier than the layout without these. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   /* Keyboard focus, PRD §9. The gap keeps the ring visible around dark buttons. */
@@ -100,12 +104,14 @@
   font-size: 1.25rem;
   line-height: 1.75rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 @utility type-card-title {
   font-size: 1rem;
   line-height: 1.5rem;
   font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 @utility type-body {

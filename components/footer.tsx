@@ -11,7 +11,7 @@ export async function Footer() {
   const t = await getTranslations("site");
 
   return (
-    <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-6 pb-16 type-body-small">
+    <footer className="flex flex-wrap items-center gap-x-3.5 gap-y-2 border-t border-border pt-5.5 pb-15.5 text-sm">
       {/* Underlined on hover, as it already has the darkest color. */}
       <a
         href={`mailto:${email}`}

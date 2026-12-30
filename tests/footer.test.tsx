@@ -49,6 +49,12 @@ describe("footer (PRD §6.11)", () => {
     ]);
   });
 
+  it("wraps on narrow screens, with 14 px links as in LAYOUT.png", async () => {
+    const footer = (await open("en", <Footer />)).querySelector("footer")!;
+    expect(footer.classList).toContain("flex-wrap");
+    expect(footer.classList).toContain("text-sm");
+  });
+
   it.each([2026, 2031])("has the copyright with the year of the build: %i", async (year) => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date(year, 5, 1) });
     const copyright = (await open("en", <Footer />)).querySelector("footer p")!;

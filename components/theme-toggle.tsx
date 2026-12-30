@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 // Both icons are always rendered and CSS shows the right one, so the server
 // doesn't need to know the theme and the icon is correct from the first paint.
 const icon =
-  "col-start-1 row-start-1 size-4 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-opacity";
+  "col-start-1 row-start-1 size-3.5 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-opacity";
 
 export function ThemeToggle({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
