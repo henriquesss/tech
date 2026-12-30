@@ -23,6 +23,8 @@ vi.mock("@/lib/content", async (importOriginal) => ({
   },
 }));
 
+vi.mock("@/lib/posts", () => ({ loadPosts: () => [] }));
+
 const resource = (name: string, more: Partial<Resource> = {}): Resource => ({
   title: { en: `Title ${name}`, "pt-br": `Título ${name}` },
   icon: "book",

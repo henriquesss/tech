@@ -22,6 +22,8 @@ vi.mock("@/lib/content", () => ({
   resources: [],
 }));
 
+vi.mock("@/lib/posts", () => ({ loadPosts: () => [] }));
+
 const text = (value: string) => ({ en: value, "pt-br": `${value} (pt)` });
 const fields = (id: string) => ({
   id,

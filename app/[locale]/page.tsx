@@ -7,6 +7,7 @@ import { Main } from "@/components/main";
 import { Resources } from "@/components/resources";
 import { SelectedWork } from "@/components/selected-work";
 import { WorkWithMe } from "@/components/work-with-me";
+import { Writing } from "@/components/writing";
 import { pageAlternates } from "@/lib/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Main>
         <Hero />
         <SelectedWork />
+        <Writing />
         <WorkWithMe />
         <Resources />
       </Main>
