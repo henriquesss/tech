@@ -2,8 +2,9 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { checkPosts, parsePost } from "@/lib/posts";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { listPosts } from "@/lib/post-list";
+import { loadPosts, parsePost } from "@/lib/posts";
 
 const file = "content/blog/en/a-post.md";
 const required = {
@@ -107,29 +108,43 @@ describe("front matter (PRD §6.4)", () => {
   });
 });
 
+let root: string;
+const write = (path: string, source: string) =>
+  writeFileSync(join(root, "content/blog", path), source);
+
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), "posts-"));
+  for (const locale of ["en", "pt-br"]) {
+    mkdirSync(join(root, "content/blog", locale), { recursive: true });
+    write(`${locale}/.gitkeep`, "");
+  }
+});
+afterEach(() => rmSync(root, { recursive: true }));
+
 describe("the check of every post", () => {
   const project = join(import.meta.dirname, "..");
-  let root: string;
-  const write = (path: string, source: string) =>
-    writeFileSync(join(root, "content/blog", path), source);
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "posts-"));
-    for (const locale of ["en", "pt-br"]) {
-      mkdirSync(join(root, "content/blog", locale), { recursive: true });
-      write(`${locale}/.gitkeep`, "");
-      write(`${locale}/good.md`, post());
-    }
+    for (const locale of ["en", "pt-br"]) write(`${locale}/good.md`, post());
   });
-  afterEach(() => rmSync(root, { recursive: true }));
 
   it("accepts valid posts and ignores other files", () => {
-    expect(() => checkPosts(root)).not.toThrow();
+    expect(() => loadPosts(root)).not.toThrow();
   });
 
   it.each(["en", "pt-br"])("names an invalid file in %s", (locale) => {
     write(`${locale}/bad.md`, "Hello");
-    expect(() => checkPosts(root)).toThrow(`content/blog/${locale}/bad.md: `);
+    expect(() => loadPosts(root)).toThrow(`content/blog/${locale}/bad.md: `);
+  });
+
+  it("rejects a file name that can't be an address", () => {
+    write("en/My Post.md", post());
+    expect(() => loadPosts(root)).toThrow("content/blog/en/My Post.md: the file name must be ");
+  });
+
+  it("rejects an invalid draft, even where drafts are hidden", () => {
+    write("en/bad.md", post({ draft: "true", date: "soon" }));
+    expect(() => loadPosts(root, false)).toThrow('content/blog/en/bad.md: field "date"');
   });
 
   it("runs when the file is loaded, also with plain Node.js", () => {
@@ -145,5 +160,87 @@ describe("the check of every post", () => {
     expect(readFileSync(join(project, "app/[locale]/layout.tsx"), "utf8")).toContain(
       'import "@/lib/posts"',
     );
+  });
+});
+
+describe("loading posts (PRD §6.4)", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const slugs = () => loadPosts(root).map(({ slug }) => slug);
+
+  it("reads both languages, with the file name as slug", () => {
+    write("en/a-post.md", post({ title: "Hello" }));
+    write("pt-br/a-post.md", post({ title: "Olá" }));
+    expect(loadPosts(root)).toMatchObject([
+      { locale: "en", slug: "a-post", title: "Hello" },
+      { locale: "pt-br", slug: "a-post", title: "Olá" },
+    ]);
+  });
+
+  it("returns nothing when there are no posts", () => {
+    expect(loadPosts(root)).toEqual([]);
+  });
+
+  it("sorts newest first across languages, then by slug", () => {
+    write("en/a-old.md", post({ date: "2025-12-31", updated: "2026-12-01" }));
+    write("en/c-same-day.md", post({ date: "2026-02-01" }));
+    write("pt-br/b-same-day.md", post({ date: "2026-02-01" }));
+    write("pt-br/d-new.md", post({ date: "2026-10-01" }));
+    expect(slugs()).toEqual(["d-new", "b-same-day", "c-same-day", "a-old"]);
+  });
+
+  it.each([
+    ["development", ["a-draft", "b-published"]],
+    ["production", ["b-published"]],
+    ["test", ["b-published"]],
+    [undefined, ["b-published"]],
+  ])("with NODE_ENV %s, returns %j", (env, expected) => {
+    write("en/a-draft.md", post({ draft: "true" }));
+    write("en/b-published.md", post());
+    vi.stubEnv("NODE_ENV", env);
+    expect(slugs()).toEqual(expected);
+  });
+});
+
+describe("the post list of a language (PRD §6.4)", () => {
+  const list = (locale: "en" | "pt-br", showDrafts = false) =>
+    listPosts(locale, loadPosts(root, showDrafts)).map(({ title, href, tag }) => ({
+      title,
+      href,
+      tag,
+    }));
+
+  it("shows a translated post once, in the list's language and without a tag", () => {
+    write("en/both.md", post({ title: "Hello" }));
+    write("pt-br/both.md", post({ title: "Olá" }));
+    expect(list("en")).toEqual([{ title: "Hello", href: "/blog/both", tag: undefined }]);
+    expect(list("pt-br")).toEqual([{ title: "Olá", href: "/pt-br/blog/both", tag: undefined }]);
+  });
+
+  it("tags an English-only post EN in the Portuguese list and links to the English page", () => {
+    write("en/only.md", post({ title: "Hello" }));
+    expect(list("en")).toEqual([{ title: "Hello", href: "/blog/only", tag: undefined }]);
+    expect(list("pt-br")).toEqual([{ title: "Hello", href: "/blog/only", tag: "EN" }]);
+  });
+
+  it("tags a Portuguese-only post PT in the English list and links to the Portuguese page", () => {
+    write("pt-br/only.md", post({ title: "Olá" }));
+    expect(list("pt-br")).toEqual([{ title: "Olá", href: "/pt-br/blog/only", tag: undefined }]);
+    expect(list("en")).toEqual([{ title: "Olá", href: "/pt-br/blog/only", tag: "PT" }]);
+  });
+
+  it("uses a draft translation only where drafts are visible", () => {
+    write("en/half.md", post({ title: "Hello" }));
+    write("pt-br/half.md", post({ title: "Olá", draft: "true" }));
+    expect(list("pt-br")).toEqual([{ title: "Hello", href: "/blog/half", tag: "EN" }]);
+    expect(list("pt-br", true)).toEqual([
+      { title: "Olá", href: "/pt-br/blog/half", tag: undefined },
+    ]);
+  });
+
+  it("keeps untranslated posts in date order", () => {
+    write("pt-br/new.md", post({ title: "Three", date: "2026-03-01" }));
+    write("en/middle.md", post({ title: "Two", date: "2026-02-01" }));
+    write("pt-br/old.md", post({ title: "One", date: "2026-01-01" }));
+    expect(list("pt-br").map(({ title }) => title)).toEqual(["Three", "Two", "One"]);
   });
 });

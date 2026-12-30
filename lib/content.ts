@@ -7,7 +7,8 @@ import { locales } from "./locales.ts";
 
 export const text = z.string().trim().min(1, "must not be empty");
 const localized = z.record(z.enum(locales), text);
-const slug = z
+/** A name that can be used in an address, such as "a-post". */
+export const slug = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be lowercase words joined by hyphens");
 /** The address of a file in public/. */

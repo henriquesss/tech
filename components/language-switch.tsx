@@ -1,13 +1,10 @@
 import { Fragment } from "react";
 import type { Locale } from "@/i18n/routing";
 import { localePath } from "@/lib/alternates";
-import { locales } from "@/lib/locales";
+import { localeCodes, locales } from "@/lib/locales";
 
 // Each language is named in itself, so these aren't translated.
-const languages: Record<Locale, { code: string; name: string }> = {
-  en: { code: "EN", name: "English" },
-  "pt-br": { code: "PT", name: "Português" },
-};
+const names: Record<Locale, string> = { en: "English", "pt-br": "Português" };
 
 type LanguageSwitchProps = { locale: Locale; pathname: `/${string}`; label: string };
 
@@ -16,7 +13,7 @@ export function LanguageSwitch({ locale: current, pathname, label }: LanguageSwi
   return (
     <nav aria-label={label} className="flex items-center type-mono-label text-muted">
       {locales.map((locale, index) => {
-        const { code, name } = languages[locale];
+        const code = localeCodes[locale];
         return (
           <Fragment key={locale}>
             {index > 0 && <span aria-hidden="true">/</span>}
@@ -31,7 +28,7 @@ export function LanguageSwitch({ locale: current, pathname, label }: LanguageSwi
                 href={localePath(locale, pathname)}
                 hrefLang={locale}
                 lang={locale}
-                aria-label={`${code}, ${name}`}
+                aria-label={`${code}, ${names[locale]}`}
                 className="px-1.5 py-1 transition-colors duration-200 ease-out hover:text-text focus-visible:text-text"
               >
                 {code}

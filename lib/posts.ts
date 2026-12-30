@@ -4,7 +4,7 @@ import { join } from "node:path";
 import matter from "gray-matter";
 import { load } from "js-yaml";
 import { z } from "zod";
-import { findInvalid, findTodos, publicPath, text, type Problem } from "./content.ts";
+import { findInvalid, findTodos, publicPath, slug, text, type Problem } from "./content.ts";
 import { locales } from "./locales.ts";
 
 const date = z.iso.date("must be a real date, written as YYYY-MM-DD");
@@ -19,7 +19,9 @@ const frontMatterSchema = z.strictObject({
   draft: z.boolean(),
 });
 
-export type Post = z.infer<typeof frontMatterSchema> & { body: string };
+type ParsedPost = z.infer<typeof frontMatterSchema> & { body: string };
+/** `slug` is the file name, which translations of one post share. */
+export type Post = ParsedPost & { slug: string; locale: (typeof locales)[number] };
 
 function fail(file: string, problems: Problem[]): never {
   const lines = problems.map(({ path, message }) =>
@@ -45,7 +47,7 @@ function splitFrontMatter(file: string, source: string) {
 }
 
 /** Validates one Markdown file. `file` is its path, for error messages. */
-export function parsePost(file: string, source: string): Post {
+export function parsePost(file: string, source: string): ParsedPost {
   const { data, content } = splitFrontMatter(file, source);
   const result = frontMatterSchema.safeParse(data);
   const problems = [
@@ -56,16 +58,32 @@ export function parsePost(file: string, source: string): Post {
   return { ...result.data, body: content };
 }
 
-/** Throws unless every post is valid, drafts included. `root` is the project folder. */
-export function checkPosts(root: string) {
-  for (const locale of locales) {
-    const folder = `content/blog/${locale}`;
-    for (const name of readdirSync(join(root, folder)).sort()) {
-      if (!name.endsWith(".md")) continue;
-      parsePost(`${folder}/${name}`, readFileSync(join(root, folder, name), "utf8"));
-    }
+function readPost(root: string, locale: Post["locale"], name: string): Post {
+  const file = `content/blog/${locale}/${name}`;
+  const { data, error } = slug.safeParse(name.slice(0, -".md".length));
+  if (error) {
+    return fail(file, [{ path: [], message: `the file name ${error.issues[0].message}` }]);
   }
+  return { ...parsePost(file, readFileSync(join(root, file), "utf8")), slug: data, locale };
+}
+
+/**
+ * The posts of both languages, newest first. Drafts are only included in local
+ * development, but an invalid one always throws. `root` is the project folder.
+ */
+export function loadPosts(
+  root = process.cwd(),
+  showDrafts = process.env.NODE_ENV === "development",
+): Post[] {
+  return locales
+    .flatMap((locale) =>
+      readdirSync(join(root, "content/blog", locale))
+        .filter((name) => name.endsWith(".md"))
+        .map((name) => readPost(root, locale, name)),
+    )
+    .filter((post) => showDrafts || !post.draft)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
 // The layout loads this file for every page, so a problem fails the build.
-checkPosts(process.cwd());
+loadPosts();
