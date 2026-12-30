@@ -30,6 +30,9 @@
   color-scheme: dark;
 }
 
+/* For what light-dark() can't do, such as swapping icons. Colors don't need it. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   /* Removes Tailwind's palette, so only the tokens can be used. */
   --color-*: initial;

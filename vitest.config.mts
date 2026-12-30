@@ -9,7 +9,8 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["tests/setup.ts"],
-    // Lets Vite resolve its "next/server" imports, which Node.js can't.
-    server: { deps: { inline: ["next-intl"] } },
+    // next-intl: lets Vite resolve its "next/server" imports, which Node.js can't.
+    // next-themes: lets a test import it again once there is a window.
+    server: { deps: { inline: ["next-intl", "next-themes"] } },
   },
 });

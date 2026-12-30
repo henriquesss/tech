@@ -127,6 +127,14 @@ describe("page language and links", () => {
   });
 
   it.each([
+    ["en", "Switch theme"],
+    ["pt-br", "Alternar tema"],
+  ])("names the theme toggle in %s", async (locale, name) => {
+    current.locale = locale;
+    expect(renderToStaticMarkup(await HomePage())).toContain(`aria-label="${name}"`);
+  });
+
+  it.each([
     ["en", "https://henriques.tech/"],
     ["pt-br", "https://henriques.tech/pt-br"],
   ])("sets the home page links in %s", async (locale, canonical) => {

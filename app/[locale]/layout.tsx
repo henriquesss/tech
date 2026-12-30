@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ThemeProvider } from "@/components/theme-provider";
 import { mono, sans } from "@/lib/fonts";
 import { locales } from "@/lib/locales";
 import "../globals.css";
@@ -23,9 +24,12 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale} className={`${sans.variable} ${mono.variable}`}>
+    // The theme script changes <html> before React loads, hence the suppressed warning.
+    <html lang={locale} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
-        <div className="column">{children}</div>
+        <ThemeProvider>
+          <div className="column">{children}</div>
+        </ThemeProvider>
       </body>
     </html>
   );
