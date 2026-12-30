@@ -15,7 +15,7 @@ npm run dev
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Local dev server |
-| `npm run build` | Production build |
+| `npm run build` | Production build. First writes `llms.txt` and the other AI files to `public/` |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate route types, then `tsc --noEmit` |

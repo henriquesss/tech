@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/aeo.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
@@ -39,6 +40,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "aeo.js": "0.0.16",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "jsdom": "^31.3.0",

@@ -1,5 +1,6 @@
+// Like lib/content.ts, this file can be loaded by scripts, with plain Node.js.
 import { defineRouting } from "next-intl/routing";
-import { locales } from "@/lib/locales";
+import { locales } from "../lib/locales.ts";
 
 /*
  * Languages, PRD §6.10. English has no URL prefix and Portuguese is /pt-br.

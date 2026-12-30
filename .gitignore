@@ -5,6 +5,14 @@
 # Secrets
 .env*
 
+# AI files, written by scripts/aeo.mjs before each build
+/public/llms.txt
+/public/llms-full.txt
+/public/ai-index.json
+/public/docs.json
+/public/schema.json
+/public/**/*.md
+
 # Dependencies and build output
 node_modules/
 .next/

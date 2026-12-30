@@ -19,7 +19,7 @@ Sources of truth, in this order:
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Local dev server. Drafts are visible only here |
-| `npm run build` | `next build`. Must fail on invalid content or missing message keys. HEN-39 adds `prebuild`, which runs `scripts/aeo.mjs` first |
+| `npm run build` | `next build`. Must fail on invalid content or missing message keys. `prebuild` runs `scripts/aeo.mjs` first |
 | `npm start` | Serves the production build |
 | `npm run lint` | ESLint. Warnings fail too |
 | `npm run typecheck` | `next typegen`, then `tsc --noEmit`, strict |

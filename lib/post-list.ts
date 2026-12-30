@@ -1,7 +1,8 @@
-import type { Locale } from "@/i18n/routing";
-import { localePath } from "@/lib/alternates";
-import { localeCodes } from "@/lib/locales";
-import { loadPosts, type Post } from "@/lib/posts";
+// Like lib/content.ts, this file can be loaded by scripts, with plain Node.js.
+import type { Locale } from "../i18n/routing.ts";
+import { localePath } from "./alternates.ts";
+import { localeCodes } from "./locales.ts";
+import { loadPosts, type Post } from "./posts.ts";
 
 export type ListedPost = Post & {
   /** The post's page, in the language it's written in. */

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import type { z } from "zod";
 import {
@@ -138,9 +138,10 @@ describe("the agent brief", () => {
 
 it("loads nothing that only works on the server", () => {
   const load = (file: string): string[] =>
-    [...readFileSync(join(root, file), "utf8").matchAll(/from "([^"]+)"/g)].flatMap(([, id]) =>
-      id.startsWith("@/") ? load(`${id.slice(2)}.ts`) : [id],
-    );
+    [...readFileSync(join(root, file), "utf8").matchAll(/from "([^"]+)"/g)].flatMap(([, id]) => {
+      if (id.startsWith("@/")) return load(`${id.slice(2)}.ts`);
+      return id.startsWith(".") ? load(join(dirname(file), id)) : [id];
+    });
   // "next" is a type-only import.
   expect(new Set(load("lib/leads.ts"))).toEqual(new Set(["zod", "next", "next-intl/routing"]));
 });

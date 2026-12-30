@@ -1,5 +1,6 @@
+// Like lib/content.ts, this file can be loaded by scripts, with plain Node.js.
 import type { Metadata } from "next";
-import { routing, type Locale } from "@/i18n/routing";
+import { routing, type Locale } from "../i18n/routing.ts";
 
 export const siteUrl = "https://henriques.tech";
 

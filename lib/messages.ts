@@ -1,6 +1,7 @@
-import type { Locale } from "@/i18n/routing";
-import en from "@/messages/en.json";
-import ptBr from "@/messages/pt-br.json";
+// Like lib/content.ts, this file can be loaded by scripts, with plain Node.js.
+import type { Locale } from "../i18n/routing.ts";
+import en from "../messages/en.json" with { type: "json" };
+import ptBr from "../messages/pt-br.json" with { type: "json" };
 
 function flatten(value: unknown, path = ""): [key: string, text: unknown][] {
   if (typeof value !== "object" || value === null) return [[path, value]];
