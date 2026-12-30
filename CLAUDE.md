@@ -26,7 +26,7 @@ The app is not scaffolded yet (issue HEN-8). Once it is, `package.json` must pro
 | `typecheck` | `tsc --noEmit`, strict |
 | `test` | Unit and integration tests |
 
-Use the package manager whose lockfile is committed. Don't add a second one.
+Use the package manager whose lockfile is committed. Don't add a second one. Node version: `.nvmrc` (24); run `nvm use` first if `node -v` shows anything older.
 
 ## Architecture
 
