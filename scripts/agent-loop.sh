@@ -26,14 +26,18 @@ mkdir -p "$LOG_DIR"
 
 log() { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$LOG_DIR/loop.log"; }
 
-require_clean_main() {
-  if [ "$(git rev-parse --abbrev-ref HEAD)" != "main" ]; then
-    log "Not on main. Stopping."; exit 1
+BRANCH="dev"   # agents work here; Lucas merges dev into main at launch
+
+require_clean_branch() {
+  if [ "$(git rev-parse --abbrev-ref HEAD)" != "$BRANCH" ]; then
+    log "Not on $BRANCH. Run: git switch $BRANCH"; exit 1
   fi
   if [ -n "$(git status --porcelain)" ]; then
     log "Working tree has uncommitted changes. Review them, then run again."; exit 1
   fi
-  git pull --ff-only --quiet || { log "git pull failed. Stopping."; exit 1; }
+  if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+    git pull --ff-only --quiet origin "$BRANCH" || { log "git pull failed. Stopping."; exit 1; }
+  fi
 }
 
 no_progress=0
@@ -41,7 +45,7 @@ iteration=0
 
 while [ "$iteration" -lt "$MAX_ITERATIONS" ]; do
   iteration=$((iteration + 1))
-  require_clean_main
+  require_clean_branch
 
   run_log="$LOG_DIR/$(date '+%Y%m%d-%H%M%S')-run$iteration.log"
   log "Iteration $iteration started. Log: ${run_log#$ROOT/}"

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-`henriques.tech`, Lucas Henriques's personal site: bilingual (EN / PT-BR), single column, aimed at international recruiters and the AI agents acting for them. Next.js on Vercel, no CMS and no database. Content lives in JSON and Markdown files; publishing is a Git push.
+`henriques.tech`, Lucas Henriques's personal site: bilingual (EN / PT-BR), single column, aimed at international recruiters and the AI agents acting for them. Next.js on Vercel, no CMS and no database. Content lives in JSON and Markdown files; publishing is a Git push to `main`.
 
 Sources of truth, in this order:
 
@@ -76,7 +76,7 @@ Each session handles **one** Linear issue from start to finish:
    - On FAIL, fix the problems and ask for review again.
    - After two failed rounds, add the `Blocked` label, move the issue back to Todo, comment why, and stop.
 6. **Finish it.**
-   - Commit with the message `HEN-<n>: <issue title>`, then push to `main`.
+   - Commit with the message `HEN-<n>: <issue title>`, then push to `dev`.
    - Comment on the issue: what changed, how it was tested, and anything left open.
    - Move the issue to Done.
 7. **Stuck on something only Lucas can provide?** Add the `Blocked` label, move the issue back to Todo, comment exactly what is needed, and stop. Lucas removes the label once it's resolved.
@@ -84,6 +84,7 @@ Each session handles **one** Linear issue from start to finish:
 ## Repository rules
 
 - The repository is **public**. Never commit `.env*` files, API keys or tokens. Configuration goes in Vercel environment variables (`RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`).
-- Never force-push or rewrite history on `main`.
-- The Vercel project already exists and is connected to this repository (`lucas-henriques-projects-131d82ea/tech`). Pushes deploy automatically through Git, so never run the Vercel CLI.
-- Never deploy to production or attach a domain. Vercel preview deployments from pushes are fine. Production launch is HEN-18 and HEN-58, done by Lucas.
+- **Branches:** agents work only on `dev`. Never commit to, push to or merge into `main`. At launch, Lucas merges `dev` into `main` himself.
+- Never force-push or rewrite history on any branch.
+- The Vercel project already exists and is connected to this repository (`lucas-henriques-projects-131d82ea/tech`). Pushes deploy automatically through Git, so never run the Vercel CLI. `main` is the production branch; pushes to `dev` create preview deployments, which is how work is checked on Vercel.
+- Never attach a domain. `henriques.tech` is connected only at launch (HEN-18), and the launch itself (HEN-58) is done by Lucas.
