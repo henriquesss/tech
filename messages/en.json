@@ -7,6 +7,12 @@
     "sayHello": "Say hello",
     "privacy": "Privacy"
   },
+  "hero": {
+    "greeting": "Hey there, I’m",
+    "lead": "By day I lead engineering at <strong>henrilab.</strong>, an international software consultancy helping teams get measured impact with AI through business analysis, cost evaluation, and production engineering.",
+    "background": "What started over 10 years ago as a solo engineering practice—writing 100,000+ lines of production code—grew into a multidisciplinary studio shipping AI audits, automation sprints, and tailor-made software.",
+    "availability": "Based in Brazil (UTC−3) · Open to full-time international roles"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",

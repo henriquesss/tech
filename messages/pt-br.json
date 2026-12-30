@@ -7,6 +7,12 @@
     "sayHello": "Diga olá",
     "privacy": "Privacidade"
   },
+  "hero": {
+    "greeting": "Olá, eu sou",
+    "lead": "No dia a dia, lidero a engenharia da <strong>henrilab.</strong>, uma consultoria internacional de software que ajuda equipes a ter impacto mensurável com IA por meio de análise de negócio, avaliação de custos e engenharia de produção.",
+    "background": "O que começou há mais de 10 anos como uma prática solo de engenharia, com mais de 100.000 linhas de código em produção, cresceu e virou um estúdio multidisciplinar que entrega auditorias de IA, sprints de automação e software sob medida.",
+    "availability": "Moro no Brasil (UTC−3) · Aberto a vagas internacionais em tempo integral"
+  },
   "notFound": {
     "title": "Página não encontrada",
     "text": "Esta página não existe ou mudou de endereço.",
