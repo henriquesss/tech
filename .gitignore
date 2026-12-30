@@ -4,3 +4,11 @@
 
 # Secrets
 .env*
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/

@@ -16,17 +16,17 @@ Sources of truth, in this order:
 
 ## Commands
 
-The app is not scaffolded yet (issue HEN-8). Once it is, `package.json` must provide these scripts, and this section should be updated with the real commands, including how to run a single test:
-
-| Script | Purpose |
+| Command | Purpose |
 |---|---|
-| `dev` | Local dev server. Drafts are visible only here |
-| `build` | `prebuild` runs `scripts/aeo.mjs`, then `next build`. Fails on invalid content or missing message keys |
-| `lint` | ESLint |
-| `typecheck` | `tsc --noEmit`, strict |
-| `test` | Unit and integration tests |
+| `npm run dev` | Local dev server. Drafts are visible only here |
+| `npm run build` | `next build`. Must fail on invalid content or missing message keys. HEN-39 adds `prebuild`, which runs `scripts/aeo.mjs` first |
+| `npm start` | Serves the production build |
+| `npm run lint` | ESLint. Warnings fail too |
+| `npm run typecheck` | `next typegen`, then `tsc --noEmit`, strict |
+| `npm test` | All tests (Vitest, in `tests/`) |
+| `npx vitest run tests/structure.test.tsx` | One test file. Add `-t "<name>"` for one test |
 
-Use the package manager whose lockfile is committed. Don't add a second one. Node version: `.nvmrc` (24); run `nvm use` first if `node -v` shows anything older.
+The package manager is npm. Don't add a second one. ESLint stays on 9 and TypeScript on 6.0 until `eslint-config-next` supports newer versions. Node version: `.nvmrc` (24); run `nvm use` first if `node -v` shows anything older.
 
 ## Architecture
 
