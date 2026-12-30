@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { JsonLd } from "@/components/json-ld";
 import { Main } from "@/components/main";
 import { Pill } from "@/components/pill";
 import { PostDate } from "@/components/post-date";
@@ -11,6 +12,7 @@ import { pageAlternates } from "@/lib/alternates";
 import { renderMarkdown } from "@/lib/markdown";
 import { pageOpenGraph } from "@/lib/open-graph";
 import { loadPosts } from "@/lib/posts";
+import { blogPostingData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -96,6 +98,7 @@ export default async function PostPage(props: Props) {
         </article>
       </Main>
       <Footer />
+      <JsonLd data={blogPostingData(post)} />
     </>
   );
 }

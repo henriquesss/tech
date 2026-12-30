@@ -4,6 +4,7 @@ import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
+import { JsonLd } from "@/components/json-ld";
 import { Main } from "@/components/main";
 import { Resources } from "@/components/resources";
 import { SelectedWork } from "@/components/selected-work";
@@ -11,6 +12,7 @@ import { WorkWithMe } from "@/components/work-with-me";
 import { Writing } from "@/components/writing";
 import { pageAlternates } from "@/lib/alternates";
 import { pageOpenGraph, pageTexts } from "@/lib/open-graph";
+import { personData } from "@/lib/structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -23,7 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const locale = await getLocale();
   return (
     <>
       <Header pathname="/" />
@@ -36,6 +39,7 @@ export default function HomePage() {
         <Contact />
       </Main>
       <Footer />
+      <JsonLd data={personData(locale)} />
     </>
   );
 }

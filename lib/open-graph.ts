@@ -31,6 +31,10 @@ type Page = {
   cover?: string;
 };
 
+/** Full address of a page's image: its cover, or else the generated one. */
+export const imageUrl = ({ locale, pathname, cover }: Pick<Page, "locale" | "pathname" | "cover">) =>
+  cover ? new URL(cover, siteUrl).href : siteUrl + imagePath(locale, pathname);
+
 /**
  * Open Graph tags of a page. Every page must return this from its own
  * `generateMetadata`. Addresses are full, as apps that show links require.
@@ -43,10 +47,9 @@ export function pageOpenGraph({ locale, pathname, title, description, url, cover
     title,
     description,
     url,
+    // The size of a cover isn't known.
     images: [
-      cover
-        ? { url: new URL(cover, siteUrl).href, alt: title }
-        : { url: siteUrl + imagePath(locale, pathname), alt: title, ...imageSize },
+      { url: imageUrl({ locale, pathname, cover }), alt: title, ...(cover ? {} : imageSize) },
     ],
   } satisfies Metadata["openGraph"];
 }
