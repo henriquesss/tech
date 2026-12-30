@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { createTranslator } from "next-intl";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
-import type { ReactElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import type { ReactNode } from "react";
+import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import LocaleLayout, { generateMetadata as layoutMetadata } from "@/app/[locale]/layout";
 import HomePage, { generateMetadata as homeMetadata } from "@/app/[locale]/page";
@@ -28,6 +28,9 @@ vi.mock("next-intl/server", () => ({
 type Config = { locale: Locale; messages: typeof messages.en; onError: (error: Error) => void };
 const loadConfig = (params = {}) =>
   (requestConfig as unknown as (params: object) => Promise<Config>)(params);
+
+/** Unlike renderToStaticMarkup, this waits for async components such as the header. */
+const render = async (node: ReactNode) => new Response((await prerender(node)).prelude).text();
 
 beforeEach(() => {
   current.locale = "en";
@@ -120,7 +123,7 @@ describe("page language and links", () => {
       children: await HomePage(),
       params: Promise.resolve({ locale }),
     });
-    const html = renderToStaticMarkup(page as ReactElement);
+    const html = await render(page);
     expect(html).toContain(`<html lang="${locale}"`);
     expect(html).toContain("Lucas Henriques</h1>");
     expect(await layoutMetadata()).toEqual({ title: "Lucas Henriques" });
@@ -131,7 +134,7 @@ describe("page language and links", () => {
     ["pt-br", "Alternar tema"],
   ])("names the theme toggle in %s", async (locale, name) => {
     current.locale = locale;
-    expect(renderToStaticMarkup(await HomePage())).toContain(`aria-label="${name}"`);
+    expect(await render(await HomePage())).toContain(`aria-label="${name}"`);
   });
 
   it.each([

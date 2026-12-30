@@ -1,6 +1,8 @@
 {
   "site": {
     "name": "Lucas Henriques",
-    "toggleTheme": "Switch theme"
+    "language": "Language",
+    "toggleTheme": "Switch theme",
+    "sayHello": "Say hello"
   }
 }

@@ -3,10 +3,14 @@ import { routing, type Locale } from "@/i18n/routing";
 
 export const siteUrl = "https://henriques.tech";
 
-function pageUrl(locale: Locale, pathname: string) {
-  if (locale === routing.defaultLocale) return `${siteUrl}${pathname}`;
-  return `${siteUrl}/${locale}${pathname === "/" ? "" : pathname}`;
+/** The address of a page in one language: "/blog" in Portuguese is "/pt-br/blog". */
+export function localePath(locale: Locale, pathname: `/${string}`) {
+  if (locale === routing.defaultLocale) return pathname;
+  return `/${locale}${pathname === "/" ? "" : pathname}`;
 }
+
+const pageUrl = (locale: Locale, pathname: `/${string}`) =>
+  `${siteUrl}${localePath(locale, pathname)}`;
 
 /**
  * Canonical URL and hreflang links of a page. Every page must return this from
