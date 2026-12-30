@@ -143,3 +143,146 @@
     border-inline: 1px dashed var(--border);
   }
 }
+
+/*
+ * The text of a post, which lib/markdown.ts turns into plain HTML. Code blocks
+ * bring their own colors, from the same tokens.
+ */
+@layer components {
+  .post-body {
+    @apply type-body text-muted;
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 1rem;
+    }
+
+    :is(h1, h2, h3, h4, h5, h6) {
+      @apply type-body text-text;
+      font-weight: 600;
+      min-width: 0;
+      scroll-margin-top: 1.5rem;
+    }
+    :is(h1, h2) {
+      @apply type-section-title;
+    }
+    h3 {
+      @apply type-card-title;
+    }
+
+    /* A heading, followed by the link to it. */
+    .heading {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    > * + .heading {
+      margin-top: 2rem;
+    }
+
+    a {
+      @apply text-text underline decoration-border underline-offset-4 transition-colors duration-200 ease-out;
+
+      &:is(:hover, :focus-visible) {
+        @apply decoration-text;
+      }
+    }
+    .heading > a {
+      @apply text-muted no-underline;
+
+      &:is(:hover, :focus-visible) {
+        @apply text-text;
+      }
+    }
+
+    strong {
+      @apply text-text;
+      font-weight: 600;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.5rem;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li + li,
+    li > * + * {
+      margin-top: 0.5rem;
+    }
+    .contains-task-list {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    blockquote {
+      padding-left: 1rem;
+      border-left: 2px solid var(--border);
+
+      > * + * {
+        margin-top: 1rem;
+      }
+    }
+
+    hr {
+      border-color: var(--border);
+    }
+
+    img {
+      border-radius: var(--radius-avatar);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+    :not(pre) > code {
+      @apply bg-surface text-text;
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+
+    /* Long lines and wide tables scroll on their own, so the page never does. */
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-avatar);
+      line-height: 1.25rem;
+    }
+    table {
+      display: block;
+      overflow-x: auto;
+    }
+    th,
+    td {
+      padding: 0.5rem 1rem 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      overflow-wrap: normal;
+    }
+    /* Markdown can align a column, which sets the attribute. */
+    th:not([align]) {
+      text-align: left;
+    }
+    th {
+      @apply text-text;
+      font-weight: 600;
+    }
+
+    .footnotes {
+      @apply type-body-small;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    /* The title of the footnotes. */
+    .sr-only {
+      @apply sr-only;
+    }
+  }
+}

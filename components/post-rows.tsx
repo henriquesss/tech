@@ -1,8 +1,6 @@
+import { PostDate } from "@/components/post-date";
 import { Row } from "@/components/row";
 import type { ListedPost } from "@/lib/post-list";
-
-/** "2026-11-14" as "14.11.26". */
-const shortDate = (date: string) => date.slice(2).split("-").reverse().join(".");
 
 /** Posts as rows, in the given order. One in the other language shows its tag before the date. */
 export function PostRows({ posts }: { posts: ListedPost[] }) {
@@ -16,7 +14,7 @@ export function PostRows({ posts }: { posts: ListedPost[] }) {
           label={
             <>
               {tag && <span className="text-text">{tag}</span>}
-              <time dateTime={date}>{shortDate(date)}</time>
+              <PostDate date={date} />
             </>
           }
           href={href}

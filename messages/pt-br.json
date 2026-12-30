@@ -33,6 +33,7 @@
     "title": "Recursos"
   },
   "post": {
+    "updated": "Atualizado em",
     "footnotes": "Notas de rodapé",
     "backToReference": "Voltar à referência {number}"
   },

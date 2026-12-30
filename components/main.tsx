@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-export const mainId = "content";
+/** Has a capital letter, so no heading in a post can get the same id: theirs are lowercase. */
+export const mainId = "mainContent";
 
 /**
  * The main content of a page. Every page needs one, as the skip link goes here.
