@@ -170,8 +170,9 @@ describe("page language and links", () => {
   });
 
   const app = join(import.meta.dirname, "../app");
-  const pages = readdirSync(app, { recursive: true, encoding: "utf8" }).filter((file) =>
-    /(^|\/)page\.tsx?$/.test(file),
+  // The 404 page isn't at an address of its own, so it has no links to set.
+  const pages = readdirSync(app, { recursive: true, encoding: "utf8" }).filter(
+    (file) => /(^|\/)page\.tsx?$/.test(file) && file !== "[locale]/404/page.tsx",
   );
   it.each(pages)("%s sets its own canonical URL and hreflang links", (file) => {
     const source = readFileSync(join(app, file), "utf8");

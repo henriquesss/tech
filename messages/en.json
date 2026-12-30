@@ -1,9 +1,15 @@
 {
   "site": {
     "name": "Lucas Henriques",
+    "skipToContent": "Skip to content",
     "language": "Language",
     "toggleTheme": "Switch theme",
     "sayHello": "Say hello",
     "privacy": "Privacy"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or has moved.",
+    "home": "Go to the home page"
   }
 }

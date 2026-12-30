@@ -20,6 +20,9 @@
 
   /* Form errors only: the one exception to monochrome. */
   --error: light-dark(#b91c1c, #f87171);
+
+  /* Focus ring. Inverse cards change it, as it would match their background. */
+  --focus: var(--text);
 }
 
 :root[data-theme="light"] {
@@ -65,6 +68,12 @@
   body {
     background-color: var(--bg);
     color: var(--text);
+  }
+
+  /* Keyboard focus, PRD §9. The gap keeps the ring visible around dark buttons. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 }
 

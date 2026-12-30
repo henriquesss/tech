@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { SkipLink } from "@/components/skip-link";
 import { ThemeProvider } from "@/components/theme-provider";
 import { mono, sans } from "@/lib/fonts";
 import { locales } from "@/lib/locales";
@@ -22,12 +23,14 @@ export default async function LocaleLayout({
   params,
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
+  const t = await getTranslations("site");
 
   return (
     // The theme script changes <html> before React loads, hence the suppressed warning.
     <html lang={locale} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider>
+          <SkipLink label={t("skipToContent")} />
           <div className="column">{children}</div>
         </ThemeProvider>
       </body>

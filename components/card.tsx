@@ -37,7 +37,7 @@ export function CardImage({ children }: { children: ReactNode }) {
 
 export function InverseCard({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-card-inverse bg-inverse-bg p-card-inverse text-inverse-text">
+    <div className="rounded-card-inverse bg-inverse-bg p-card-inverse text-inverse-text [--focus:var(--inverse-text)]">
       {children}
     </div>
   );

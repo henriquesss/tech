@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { Main } from "@/components/main";
 import { pageAlternates } from "@/lib/alternates";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,9 +15,9 @@ export default async function HomePage() {
   return (
     <>
       <Header pathname="/" />
-      <main className="flex flex-col gap-section py-section">
+      <Main>
         <h1 className="type-hero-title">{t("name")}</h1>
-      </main>
+      </Main>
       <Footer />
     </>
   );
