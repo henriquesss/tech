@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { mono, sans } from "@/lib/fonts";
 import { locales } from "@/lib/locales";
 import "../globals.css";
 
@@ -20,7 +21,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${sans.variable} ${mono.variable}`}>
       <body>
         <div className="column">{children}</div>
       </body>

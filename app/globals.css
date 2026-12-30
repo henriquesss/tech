@@ -44,6 +44,10 @@
   --color-inverse-border: var(--inverse-border);
   --color-error: var(--error);
 
+  /* Fonts, PRD §5.3. lib/fonts.ts loads them and defines these variables. */
+  --font-sans: var(--font-mona-sans);
+  --font-mono: var(--font-geist-mono);
+
   /* Spacing and radii, PRD §5.4: gap-section, gap-cards, p-card, rounded-card… */
   --spacing-section: 80px;
   --spacing-cards: 16px;
