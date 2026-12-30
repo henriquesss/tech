@@ -16,6 +16,10 @@
   "selectedWork": {
     "title": "Selected work"
   },
+  "writing": {
+    "title": "Writing",
+    "empty": "No posts yet."
+  },
   "workWithMe": {
     "title": "Work with me",
     "cardTitle": "Looking for an engineer on your team?",

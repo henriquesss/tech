@@ -16,6 +16,10 @@
   "selectedWork": {
     "title": "Trabalhos selecionados"
   },
+  "writing": {
+    "title": "Textos",
+    "empty": "Nenhum texto por enquanto."
+  },
   "workWithMe": {
     "title": "Trabalhe comigo",
     "cardTitle": "Procurando um engenheiro para o seu time?",

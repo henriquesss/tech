@@ -4,14 +4,18 @@ type SectionHeaderProps = {
   label: string;
   /** Lets the section point to its title with aria-labelledby. */
   id?: string;
+  /** 1 when it is the title of the whole page. */
+  level?: 1 | 2;
 };
 
-export function SectionHeader({ title, label, id }: SectionHeaderProps) {
+export function SectionHeader({ title, label, id, level = 2 }: SectionHeaderProps) {
+  const Heading = `h${level}` as const;
+
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-border pb-2">
-      <h2 id={id} className="type-section-title">
+      <Heading id={id} className="type-section-title">
         {title}
-      </h2>
+      </Heading>
       <span aria-hidden="true" className="type-mono-label text-muted">
         [{label}]
       </span>

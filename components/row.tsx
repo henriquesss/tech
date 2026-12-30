@@ -6,12 +6,12 @@ type RowProps = {
   title: ReactNode;
   /** Small mono text on the right, such as a date. */
   label?: ReactNode;
-} & Pick<ComponentProps<"a">, "href" | "target" | "rel">;
+} & Pick<ComponentProps<"a">, "href" | "hrefLang" | "target" | "rel">;
 
 const row = "flex items-center gap-3 py-3";
 
 /** One line of a list, inside a <ul>. Only a row with an `href` has an arrow and a hover effect. */
-export function Row({ icon, title, label, href, target, rel }: RowProps) {
+export function Row({ icon, title, label, href, hrefLang, target, rel }: RowProps) {
   const content = (
     <>
       {icon && (
@@ -32,7 +32,13 @@ export function Row({ icon, title, label, href, target, rel }: RowProps) {
   return (
     <li className="border-b border-border last:border-b-0">
       {href ? (
-        <a href={href} target={target} rel={rel} className={`group/link ${row}`}>
+        <a
+          href={href}
+          hrefLang={hrefLang}
+          target={target}
+          rel={rel}
+          className={`group/link ${row}`}
+        >
           {content}
         </a>
       ) : (
