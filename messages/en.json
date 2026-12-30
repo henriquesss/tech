@@ -3,6 +3,7 @@
     "name": "Lucas Henriques",
     "language": "Language",
     "toggleTheme": "Switch theme",
-    "sayHello": "Say hello"
+    "sayHello": "Say hello",
+    "privacy": "Privacy"
   }
 }
