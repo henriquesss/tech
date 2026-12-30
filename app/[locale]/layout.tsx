@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { SkipLink } from "@/components/skip-link";
@@ -35,6 +36,7 @@ export default async function LocaleLayout({
           <SkipLink label={t("skipToContent")} />
           <div className="column">{children}</div>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
