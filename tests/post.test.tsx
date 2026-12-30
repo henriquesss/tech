@@ -74,7 +74,7 @@ describe("post addresses (PRD §4)", () => {
   it("have the title, description and links to every version", async () => {
     current.posts = [post("both", "en"), post("both", "pt-br")];
     current.locale = "pt-br";
-    expect(await generateMetadata(props("both"))).toEqual({
+    expect(await generateMetadata(props("both"))).toMatchObject({
       title: "both in pt-br — Lucas Henriques",
       description: "About both in pt-br",
       alternates: {

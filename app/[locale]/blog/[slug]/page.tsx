@@ -9,6 +9,7 @@ import { Pill } from "@/components/pill";
 import { PostDate } from "@/components/post-date";
 import { pageAlternates } from "@/lib/alternates";
 import { renderMarkdown } from "@/lib/markdown";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { loadPosts } from "@/lib/posts";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,10 +38,15 @@ async function findPost({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { post, available } = await findPost(props);
   const site = await getTranslations("site");
+  const { locale, title, description, cover } = post;
+  const pathname = `/blog/${post.slug}` as const;
+  const alternates = pageAlternates(locale, pathname, available);
+  const url = alternates.canonical;
   return {
-    title: `${post.title} — ${site("name")}`,
-    description: post.description,
-    alternates: pageAlternates(post.locale, `/blog/${post.slug}`, available),
+    title: `${title} — ${site("name")}`,
+    description,
+    alternates,
+    openGraph: pageOpenGraph({ locale, pathname, title, description, url, cover }),
   };
 }
 

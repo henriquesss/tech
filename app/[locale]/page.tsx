@@ -10,9 +10,17 @@ import { SelectedWork } from "@/components/selected-work";
 import { WorkWithMe } from "@/components/work-with-me";
 import { Writing } from "@/components/writing";
 import { pageAlternates } from "@/lib/alternates";
+import { pageOpenGraph, pageTexts } from "@/lib/open-graph";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: pageAlternates(await getLocale(), "/") };
+  const locale = await getLocale();
+  const texts = pageTexts(locale)["/"];
+  const alternates = pageAlternates(locale, "/");
+  return {
+    ...texts,
+    alternates,
+    openGraph: pageOpenGraph({ ...texts, locale, pathname: "/", url: alternates.canonical }),
+  };
 }
 
 export default function HomePage() {

@@ -6,14 +6,19 @@ import { Main } from "@/components/main";
 import { PostRows } from "@/components/post-rows";
 import { SectionHeader } from "@/components/section-header";
 import { pageAlternates } from "@/lib/alternates";
+import { pageOpenGraph, pageTexts } from "@/lib/open-graph";
 import { listPosts } from "@/lib/post-list";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getTranslations("site");
-  const t = await getTranslations("writing");
+  const locale = await getLocale();
+  const texts = pageTexts(locale)["/blog"];
+  const alternates = pageAlternates(locale, "/blog");
   return {
-    title: `${t("title")} — ${site("name")}`,
-    alternates: pageAlternates(await getLocale(), "/blog"),
+    title: `${texts.title} — ${site("name")}`,
+    description: texts.description,
+    alternates,
+    openGraph: pageOpenGraph({ ...texts, locale, pathname: "/blog", url: alternates.canonical }),
   };
 }
 
